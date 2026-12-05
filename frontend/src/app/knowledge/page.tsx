@@ -35,7 +35,7 @@ function KnowledgeInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { token } = useGauri();
-  const [query, setQuery] = useState(searchParams.get('q') ?? '');
+  const [query, setQuery] = useState(searchParams?.get('q') ?? '');
   const [entries, setEntries] = useState<KnowledgeEntry[]>([]);
 
   const loadKnowledge = useCallback(async () => {

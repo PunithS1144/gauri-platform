@@ -88,8 +88,8 @@ function ScannerInner() {
   const [history, setHistory] = useState<ScanRecord[]>([]);
 
   useEffect(() => {
-    const sampleChannel = searchParams.get('channel') as ChannelType | null;
-    const sampleText = searchParams.get('text');
+    const sampleChannel = searchParams?.get('channel') as ChannelType | null;
+    const sampleText = searchParams?.get('text');
     if (sampleChannel && CHANNELS.some((c) => c.id === sampleChannel)) {
       setChannel(sampleChannel);
     }

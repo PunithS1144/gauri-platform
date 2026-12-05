@@ -48,9 +48,14 @@ class DatabaseClient {
 
     if (!this.pgPool) {
       const isOneDrive = __dirname.toLowerCase().includes('onedrive');
+      const isServerless = Boolean(
+        process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME
+      );
       const defaultDataDir = isOneDrive
         ? path.join(process.env.LOCALAPPDATA || os.tmpdir(), 'gauri-pgdata')
-        : path.resolve(__dirname, '../../data/gauri-pgdata');
+        : isServerless
+          ? path.join(os.tmpdir(), 'gauri-pgdata')
+          : path.resolve(__dirname, '../../data/gauri-pgdata');
       const dataDir = process.env.GAURI_PG_DATA_DIR?.trim() || defaultDataDir;
       fs.mkdirSync(path.dirname(dataDir), { recursive: true });
       try {
@@ -67,9 +72,16 @@ class DatabaseClient {
       this.engineName = 'PostgreSQL (Embedded PGlite)';
     }
 
-    const distSchemaPath = path.resolve(__dirname, 'schema.sql');
-    const srcSchemaPath = path.resolve(__dirname, '../../src/db/schema.sql');
-    const schemaPath = fs.existsSync(distSchemaPath) ? distSchemaPath : srcSchemaPath;
+    const candidateSchemas = [
+      path.resolve(__dirname, 'schema.sql'),
+      path.resolve(__dirname, '../../src/db/schema.sql'),
+      path.resolve(process.cwd(), 'backend-dist/db/schema.sql'),
+      path.resolve(process.cwd(), 'backend/src/db/schema.sql'),
+    ];
+    const schemaPath = candidateSchemas.find((p) => fs.existsSync(p));
+    if (!schemaPath) {
+      throw new Error(`schema.sql not found in any candidate path: ${candidateSchemas.join(', ')}`);
+    }
     const schemaSql = fs.readFileSync(schemaPath, 'utf-8');
     if (this.pgPool) {
       await this.pgPool.query(schemaSql);
