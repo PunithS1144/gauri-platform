@@ -13,3 +13,6 @@ backend/data/
 *.zip
 .DS_Store
 Thumbs.db
+
+.vercel/
+frontend/.vercel/

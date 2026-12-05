@@ -8,7 +8,7 @@ const backendProxyTarget = (
 ).replace(/\/$/, '');
 
 const nextConfig: NextConfig = {
-  outputFileTracingRoot: path.resolve(__dirname, '..'),
+  ...(process.env.VERCEL ? {} : { outputFileTracingRoot: path.resolve(__dirname, '..') }),
   serverExternalPackages: [
     '@electric-sql/pglite',
     'pg',
