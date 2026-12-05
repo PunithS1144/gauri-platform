@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: gauri-backend
+    runtime: node
+    rootDir: backend
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gauri-db
+          property: connectionString
+
+databases:
+  - name: gauri-db
+    plan: free
+    databaseName: gauri
+    user: gauri_user

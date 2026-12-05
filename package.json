@@ -1,0 +1,19 @@
+{
+  "name": "gauri-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "G.A.U.R.I — Generative AI Unified Risk Intelligence Platform",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm.cmd --prefix backend run dev\" \"npm.cmd --prefix frontend run dev\"",
+    "dev:api": "npm.cmd --prefix backend run dev",
+    "dev:web": "npm.cmd --prefix frontend run dev",
+    "build": "npm.cmd --prefix backend run build && npm.cmd --prefix frontend run build",
+    "start": "concurrently -n API,WEB -c cyan,magenta \"npm.cmd --prefix backend run start\" \"npm.cmd --prefix frontend run start\"",
+    "start:cloudrun": "node server.mjs",
+    "typecheck": "npm.cmd --prefix backend run typecheck && npm.cmd --prefix frontend run typecheck",
+    "test": "npm.cmd --prefix backend run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

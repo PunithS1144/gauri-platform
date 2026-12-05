@@ -1,0 +1,31 @@
+{
+  "name": "gauri-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch{}\" && next dev -H 0.0.0.0 -p 3000",
+    "build": "node -e \"try{require('fs').rmSync('.next',{recursive:true,force:true})}catch{}\" && next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.479.0",
+    "next": "^15.2.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "recharts": "^2.15.1",
+    "tailwind-merge": "^3.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.2"
+  }
+}

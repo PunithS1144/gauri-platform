@@ -1,0 +1,31 @@
+{
+  "name": "G.A.U.R.I — Generative AI Unified Risk Intelligence",
+  "short_name": "G.A.U.R.I",
+  "description": "Stop Scams Before They Cost Anything. AI Scam, Deepfake Voice & Digital Arrest Protection.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050712",
+  "theme_color": "#4f46e5",
+  "categories": ["security", "utilities", "finance"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
